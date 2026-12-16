@@ -1,0 +1,173 @@
+{
+  "manifest_version": "1.0.1",
+  "sealed_utc": "2026-12-16T03:52:00Z",
+  "spec_ref": "QLDPC_Frontier_Spec.md",
+  "wall_h1_gpu_policy": {
+    "cuda_visible_devices": "-1",
+    "ollama_size_vram_required": 0
+  },
+  "bootstrap": {
+    "n_boot": 5000,
+    "cluster_size": 10,
+    "seed": 2026121501
+  },
+  "fixed_hyperparameters": {
+    "K": 256,
+    "Delta_1": 13.0,
+    "Delta_2": 20.0,
+    "stage1_helper_iters": 28,
+    "stage1_target_iters": 20,
+    "stage1_llr_gate": 1.5,
+    "use_float32_zmm16": true,
+    "batch_size": 1
+  },
+  "codesign_suite": {
+    "codes": ["BB72", "BB90", "BB108", "Gross", "BB288"],
+    "max_candidates_per_depth": 6,
+    "dem_rounds": 2,
+    "p": 0.003,
+    "hook_time_limit_sec": 0.8
+  },
+  "circuit_ler_sweeps": [
+    {
+      "id": "bb72_depol_p5e3_r3",
+      "code": "BB72",
+      "schedule": "ibm_depth7_ref",
+      "noise_model": "depolarizing",
+      "p": 0.005,
+      "num_rounds": 3,
+      "basis": "Z",
+      "n_shots": 300,
+      "seed": 72000101,
+      "window_W": 3,
+      "window_S": 1,
+      "compare_codesigned_d8": true
+    },
+    {
+      "id": "bb72_si1000_p2e3_r3",
+      "code": "BB72",
+      "schedule": "ibm_depth7_ref",
+      "noise_model": "si1000",
+      "p": 0.002,
+      "num_rounds": 3,
+      "basis": "Z",
+      "n_shots": 300,
+      "seed": 72000202,
+      "window_W": 3,
+      "window_S": 1,
+      "compare_codesigned_d8": false
+    },
+    {
+      "id": "bb72_ybias_p6e3_r3",
+      "code": "BB72",
+      "schedule": "ibm_depth7_ref",
+      "noise_model": "y_biased",
+      "p": 0.006,
+      "num_rounds": 3,
+      "basis": "Z",
+      "n_shots": 300,
+      "seed": 72000303,
+      "window_W": 3,
+      "window_S": 1,
+      "compare_codesigned_d8": false
+    },
+    {
+      "id": "gross144_depol_p3e3_r4",
+      "code": "Gross",
+      "schedule": "ibm_depth7_ref",
+      "noise_model": "depolarizing",
+      "p": 0.003,
+      "num_rounds": 4,
+      "basis": "Z",
+      "n_shots": 160,
+      "seed": 14400101,
+      "window_W": 3,
+      "window_S": 1,
+      "compare_codesigned_d8": true
+    },
+    {
+      "id": "gross144_si1000_p15e4_r4",
+      "code": "Gross",
+      "schedule": "ibm_depth7_ref",
+      "noise_model": "si1000",
+      "p": 0.0015,
+      "num_rounds": 4,
+      "basis": "Z",
+      "n_shots": 160,
+      "seed": 14400202,
+      "window_W": 3,
+      "window_S": 1,
+      "compare_codesigned_d8": false
+    },
+    {
+      "id": "gross144_ybias_p5e3_r4",
+      "code": "Gross",
+      "schedule": "ibm_depth7_ref",
+      "noise_model": "y_biased",
+      "p": 0.005,
+      "num_rounds": 4,
+      "basis": "Z",
+      "n_shots": 160,
+      "seed": 14400303,
+      "window_W": 3,
+      "window_S": 1,
+      "compare_codesigned_d8": false
+    },
+    {
+      "id": "bb288_depol_p3e3_r4",
+      "code": "BB288",
+      "schedule": "ibm_depth7_ref",
+      "noise_model": "depolarizing",
+      "p": 0.003,
+      "num_rounds": 4,
+      "basis": "Z",
+      "n_shots": 100,
+      "seed": 28800101,
+      "window_W": 3,
+      "window_S": 1,
+      "compare_codesigned_d8": false
+    },
+    {
+      "id": "bb288_ybias_p4e3_r4",
+      "code": "BB288",
+      "schedule": "ibm_depth7_ref",
+      "noise_model": "y_biased",
+      "p": 0.004,
+      "num_rounds": 4,
+      "basis": "Z",
+      "n_shots": 100,
+      "seed": 28800202,
+      "window_W": 3,
+      "window_S": 1,
+      "compare_codesigned_d8": false
+    },
+    {
+      "id": "mitten300_depol_p2e3_r3",
+      "code": "Mitten300",
+      "schedule": "mitten_hook_free_24",
+      "noise_model": "depolarizing",
+      "p": 0.002,
+      "num_rounds": 3,
+      "basis": "Z",
+      "n_shots": 60,
+      "seed": 30000101,
+      "window_W": 2,
+      "window_S": 1,
+      "compare_codesigned_d8": false
+    },
+    {
+      "id": "mitten300_ybias_p3e3_r3",
+      "code": "Mitten300",
+      "schedule": "mitten_hook_free_24",
+      "noise_model": "y_biased",
+      "p": 0.003,
+      "num_rounds": 3,
+      "basis": "Z",
+      "n_shots": 60,
+      "seed": 30000202,
+      "window_W": 2,
+      "window_S": 1,
+      "compare_codesigned_d8": false
+    }
+  ]
+}

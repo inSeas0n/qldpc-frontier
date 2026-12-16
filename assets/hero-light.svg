@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="QLDPC-Frontier v1.0.0: Proof-Carrying qLDPC Compiler and AVX-512 ZMM16 Decoder">
+  <defs>
+    <linearGradient id="ql-l-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1A73E8"/>
+      <stop offset="33%" stop-color="#EA4335"/>
+      <stop offset="66%" stop-color="#FABB05"/>
+      <stop offset="100%" stop-color="#00C86B"/>
+    </linearGradient>
+    <linearGradient id="ql-l-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F4F7FC"/>
+    </linearGradient>
+    <clipPath id="ql-l-clip">
+      <rect x="2" y="2" width="896" height="408" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#ql-l-clip)">
+    <rect x="2" y="2" width="896" height="408" rx="18" fill="url(#ql-l-bg)" stroke="#DCE3EE" stroke-width="1.5"/>
+    <rect x="2" y="2" width="896" height="5" fill="url(#ql-l-top)"/>
+    <text x="34" y="54" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="36" font-weight="700" fill="#18202C">QLDPC-Frontier</text>
+    <rect x="322" y="29" width="84" height="28" rx="14" fill="#E8F0FE" stroke="#C5DAFC" stroke-width="1"/>
+    <text x="364" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#1A73E8">v1.0.0</text>
+    <rect x="418" y="29" width="118" height="28" rx="14" fill="#E6F8EF" stroke="#B6ECD0" stroke-width="1"/>
+    <text x="477" y="48" text-anchor="middle" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D7A44">0 B GPU · CPU</text>
+    <text x="34" y="88" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="16" font-weight="500" fill="#465366">Proof-Carrying qLDPC Compiler, Proxima/Cutwidth SEC Co-Design &amp; AVX-512 ZMM16 Decoder</text>
+
+    <g transform="translate(34,116)">
+      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#1A73E8">ZERO-TCB LEAN 4.37.0 + Z3</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">17 / 17 + 14 / 14 Certs</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">0 Mathlib · 8/8 neg rc=1 · Z3/HiGHS/CP-SAT</text>
+    </g>
+
+    <g transform="translate(460,116)">
+      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#7C3AED">GROSS [[144,12,12]] &amp; BB72 LER</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">0 / 160 · 2.5x Lower</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">Gross Y-bias 0/160 · BB72 2 vs 5 BP+OSD0</text>
+    </g>
+
+    <g transform="translate(34,252)">
+      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#0D7A44">AVX-512 ZMM16 + STIM PARITY</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">4,284 / 4,284 · 0 Drift</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">100k bit-exact f32/f64 · 0 SIMD mismatches</text>
+    </g>
+
+    <g transform="translate(460,252)">
+      <rect width="406" height="120" rx="14" fill="#FFFFFF" stroke="#DCE3EE" stroke-width="1.2"/>
+      <text x="20" y="32" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="700" fill="#B45309">SEC CO-DESIGN &amp; HONEST PARETO</text>
+      <text x="20" y="72" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="28" font-weight="700" fill="#18202C">36 / 36 Caught · B = 1</text>
+      <text x="20" y="100" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#505D70">Bad SEC fail-closed · Exact DP ms vs OSD us</text>
+    </g>
+
+    <text x="34" y="398" font-family="'Google Sans Flex','Plus Jakarta Sans','Inter','Segoe UI',system-ui,sans-serif" font-size="14" font-weight="500" fill="#5D6B7E">Jordan D. Endres (Independent Researcher) · MIT / CC0-1.0 · BB72–BB288 &amp; Mitten [[300,60,14]]</text>
+  </g>
+</svg>

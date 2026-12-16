@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qldpc-frontier"
+version = "1.0.0"
+description = "Proof-Carrying Quantum LDPC Circuit-Distance Certification, Proxima/Cutwidth SEC Co-Design & AVX-512 ZMM16 Guided-Frontier Sliding-Window Decoder"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Jordan D. Endres", email = "jdendres93@gmail.com" }]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+]
+
+[project.scripts]
+qldpc = "qldpc_frontier.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.9",
+    "ty>=0.0.1a7",
+    "sympy>=1.13",
+    "z3-solver>=4.13",
+    "ortools>=9.11",
+]
+bench = [
+    "stim>=1.14",
+    "ldpc>=2.2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/qldpc_frontier"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.ty.environment]
+python-version = "3.14"

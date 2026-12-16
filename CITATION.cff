@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use QLDPC-Frontier or its Lean 4.37.0 proofs/certificates, please cite this work."
+title: "QLDPC-Frontier: Proof-Carrying Quantum LDPC Circuit-Distance Certification, Proxima/Cutwidth SEC Co-Design & AVX-512 ZMM16 Guided-Frontier Sliding-Window Decoder"
+version: "1.0.0"
+date-released: "2026-12-16"
+type: software
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    email: "jdendres93@gmail.com"
+url: "https://jordanendres.com"
+repository-code: "https://github.com/inSeas0n/qldpc-frontier"
+license:
+  - MIT
+  - CC0-1.0
+keywords:
+  - quantum-error-correction
+  - qldpc
+  - bivariate-bicycle-codes
+  - syndrome-extraction
+  - formal-verification
+  - lean4
+  - avx-512
+  - z3
+  - sliding-window-decoder
+  - stim

@@ -1,0 +1,14 @@
+# QLDPC-Frontier (`inSeas0n/qldpc-frontier`, v1.0.0)
+> Proof-Carrying Quantum LDPC Circuit-Distance Certification, Proxima/Cutwidth SEC Co-Design & AVX-512 ZMM16 Guided-Frontier Sliding-Window Decoder (Pure-`Init` Lean 4.37.0 + Header-Only `C++20 AVX-512`, Strictly `0 B` GPU). Independent research by Jordan D. Endres (ORCID `0009-0007-1081-324X`, https://jordanendres.com); not affiliated with or endorsed by Google LLC or Google DeepMind.
+
+## Core Entrypoints
+- [README.md](README.md): Quickstart, 1-line `verify_code_and_schedule` / `certify_code_to_lean` / `decode_syndrome_shots` API, `qldpc` CLI, and honest accuracy-vs-latency Pareto tables.
+- [src/qldpc_frontier/shim.py](src/qldpc_frontier/shim.py) & [src/qldpc_frontier/cli.py](src/qldpc_frontier/cli.py): Fail-closed drop-in Python API and `qldpc` CLI (`verify-certs|verify-sec|codesign|decode-demo|audit-summary`).
+- [include/qldpc_frontier/zmm16_xor_conv.hpp](include/qldpc_frontier/zmm16_xor_conv.hpp), [include/qldpc_frontier/guided_frontier_dp.hpp](include/qldpc_frontier/guided_frontier_dp.hpp), [include/qldpc_frontier/pauli_tableau_dem.hpp](include/qldpc_frontier/pauli_tableau_dem.hpp) & [include/qldpc_frontier/sliding_window_decoder.hpp](include/qldpc_frontier/sliding_window_decoder.hpp): Zero-dep header-only C++20 AVX-512/AVX2/Scalar ZMM16 XOR-convolution (`0.00e+00` 100k bit-exact parity), Pauli tableau SEC verifier, and sliding-window decoder.
+- [lean/VerifyAxioms.lean](lean/VerifyAxioms.lean) & [lean/certs/](lean/certs/): Pure-`Init` Lean 4.37.0 `T1`–`T4` tower (`17/17` audited theorems, `8/8` failing `lean/neg/*.lean` controls, `14/14` emitted BB72–BB288 & Mitten300 certificates).
+- [bench/phase1_benchmark_report.md](bench/phase1_benchmark_report.md): Sealed Phase-1 benchmarks (`4,284/4,284` Stim DEM parity, `0/160` Gross144 Y-bias fails, `2/300` BB72 depol vs `5/300` BP+OSD0, `36/36` bad-SEC crosstalk caught, `B=1` tail latencies).
+
+## Reproducible Verification (`0 B` GPU)
+- `lake -d lean build && lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean`
+- `uv sync --extra dev --extra bench && uv run --no-sync ruff check src tests bench && uv run --no-sync python -m pytest -v`
+- `uv run --no-sync qldpc verify-certs && uv run --no-sync qldpc audit-summary`

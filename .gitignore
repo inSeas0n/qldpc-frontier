@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+lean/.lake/
+out/
+build/
+*.dll
+*.so
+*.dylib
+*.exe
+*.obj
+*.lib
+*.exp
+*.pdb

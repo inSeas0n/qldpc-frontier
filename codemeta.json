@@ -1,0 +1,41 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "QLDPC-Frontier",
+  "version": "1.0.0",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "description": "Proof-Carrying Quantum LDPC Circuit-Distance Certification, Proxima/Cutwidth SEC Co-Design & AVX-512 ZMM16 Guided-Frontier Sliding-Window Decoder (Pure-Init Lean 4.37.0 + C++20 AVX-512, strictly 0 B GPU).",
+  "codeRepository": "https://github.com/inSeas0n/qldpc-frontier",
+  "url": "https://jordanendres.com",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "programmingLanguage": [
+    "C++",
+    "Python",
+    "Lean 4"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com"
+    }
+  ],
+  "keywords": [
+    "quantum-error-correction",
+    "qldpc",
+    "bivariate-bicycle-codes",
+    "syndrome-extraction",
+    "formal-verification",
+    "lean4",
+    "avx-512",
+    "z3",
+    "sliding-window-decoder",
+    "stim"
+  ]
+}

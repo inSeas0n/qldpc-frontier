@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify-all-cpu:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      QLDPC_LEAN_MAX_SECONDS: "15.0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify LF Endings & SHA256SUMS.txt
+        run: |
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Setup Lean 4.37.0 (elan)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Setup uv & Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.14"
+
+      - name: Build Native C++20 Library & Run Standalone SIMD Parity Harness
+        run: |
+          mkdir -p build
+          g++ -O2 -std=c++20 -ffp-contract=off -march=native -shared -fPIC -Iinclude cpp/qldpc_frontier_capi.cpp -o build/libqldpc_frontier.so
+          g++ -O2 -std=c++20 -ffp-contract=off -march=native -Iinclude cpp/test_simd_parity.cpp -o build/test_simd_parity
+          ./build/test_simd_parity
+
+      - name: Verify Lean 4.37.0 Pure-Init T1-T4 Tower & Axiom Gate
+        run: |
+          lake -d lean build
+          lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean
+
+      - name: Verify Python, Z3/HiGHS/CP-SAT, Stim/ldpc Parity, 14 Promoted Certs & CLI
+        run: |
+          uv sync --extra dev --extra bench
+          uv run --no-sync ruff check src tests bench
+          uv run --no-sync ty check src tests bench
+          uv run --no-sync python -m pytest -v
+          uv run --no-sync qldpc verify-sec --code Gross --schedule ibm_depth7
+          uv run --no-sync qldpc decode-demo --code BB72 --shots 16 --k-cap 64
+          uv run --no-sync qldpc audit-summary
