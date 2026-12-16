@@ -1,40 +1,42 @@
 % SPDX-License-Identifier: CC-BY-4.0
-\documentclass[10pt]{article}
-\usepackage{jdendres-report}
-\setlength{\headheight}{19pt}
+\documentclass[9pt,letterpaper]{article}
+\usepackage[nature]{jdendres-report}
 \usepackage{tikz}
 
-\jdCategory{TECHNICAL MONOGRAPH}
+\jdCategory{PROOF-CARRYING qLDPC CERTIFICATION \& AVX-512 ZMM16 DECODING}
 \jdVersion{v1.0.0}
 \jdDate{December 16, 2026}
 \jdRunningTitle{QLDPC-Frontier: Proof-Carrying qLDPC Certification \& AVX-512 ZMM16 Decoder}
 \jdRepo{https://github.com/inSeas0n/qldpc-frontier}{github.com/inSeas0n/qldpc-frontier}
 \jdDoi{https://doi.org/10.5281/zenodo.25275054}{10.5281/zenodo.25275054}
 \jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdVerify{17 Core + 14 Emitted Certs $\cdot$ 8/8 Neg}
+\jdLicense{MIT / CC0-1.0 / CC-BY-4.0}
+\jdMetric{0.00e+00 SIMD Drift $\cdot$ 4{,}284/4{,}284 DEM}
 \jdTitle{QLDPC-Frontier: Proof-Carrying Quantum LDPC Circuit-Distance Certification, Proxima/Cutwidth SEC Co-Design, and AVX-512 \texttt{ZMM16} Guided-Frontier Sliding-Window Decoding}
 
+\jdSummary{Fault-tolerant quantum Low-Density Parity-Check (qLDPC) codes---including IBM's Bivariate-Bicycle ladder (\texttt{BB72}--\texttt{BB288}) and non-abelian rate-1/5 \texttt{Mitten300} $[[300,60,14]]$ over $C_{10}\times S_3$---face four engineering walls: silent X/Z ancilla crosstalk in interleaved syndrome-extraction circuits (SECs), hook-error and active-check cutwidth bottlenecks, iterative decoder non-convergence under depolarizing and $Y$-biased circuit noise, and floating-point FMA drift across SIMD backends. Here we introduce \textbf{QLDPC-Frontier} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying compiler, verifier, and decoder. A pure \texttt{Init}-only Lean~4.37.0 tower (\textbf{17/17} core theorems, \textbf{8/8} failing negative controls at \texttt{rc=1}, and \textbf{14/14} emitted code/schedule certificates across \texttt{108} axiom audits) pairs with triple-solver exact distance parity on \texttt{BB72} ($d_X=6$ across \texttt{HiGHS}, \texttt{CP-SAT}, \texttt{Z3}). Dual Python/C++20 Heisenberg verifiers reject \texttt{36/36} interleaved crosstalk fail-closed, compile correlated DEMs matching \texttt{stim} on \textbf{4{,}284/4{,}284} mechanisms ($\Delta p \le 7.08\times 10^{-6}$), and compress DEM cutwidth by \textbf{9.0\%--30.9\%}. A header-only C++20 \texttt{AVX-512} \texttt{ZMM16} Guided-Frontier and $(W,S)$ Sliding-Window decoder maintains \textbf{\texttt{0.00e+00}} bit-exact drift across \texttt{100{,}000} steps (\texttt{0} AVX-512/Scalar decoded-coset diffs) and achieves the lowest sub-threshold LER across all 10 pre-sealed sweeps (\texttt{0/160} on \texttt{Gross} $Y$-bias; \texttt{2/300} vs.\ \texttt{5/300} \texttt{BP+OSD-0*} on \texttt{BB72} depolarizing), while documenting the exact \texttt{B=1} latency Pareto frontier.}
+
 \begin{document}
-\setlist{leftmargin=1.45em,itemsep=1.6pt,topsep=2pt,parsep=0.5pt}
 \jdMakeTitle
 
-\begin{jdabstract}
-Fault-tolerant quantum Low-Density Parity-Check (qLDPC) codes—including IBM's Bivariate-Bicycle (BB) ladder (\texttt{BB72}--\texttt{BB288}) and non-abelian lifted-product codes such as rate-1/5 \texttt{Mitten300} $[[300,60,14]]$ over $C_{10}\times S_3$—face four engineering walls between algebraic parity-check matrices and circuit-level execution: silent X/Z ancilla crosstalk in interleaved syndrome-extraction circuits (SECs), hook-error and active-check cutwidth bottlenecks, iterative decoder non-convergence under depolarizing and $Y$-biased circuit noise, and floating-point FMA drift across SIMD backends.
-
-We introduce \textbf{QLDPC-Frontier} (\texttt{v1.0.0}), a strictly CPU-only (\texttt{0~B} GPU) proof-carrying compiler, verifier, and decoder resolving all four walls. First, a pure \texttt{Init}-only Lean~4.37.0 proof tower (\textbf{17/17 audited theorems} across \texttt{T1}--\texttt{T4}, \texttt{0} Mathlib, \texttt{0 sorryAx}, \texttt{0 native\_decide}, \texttt{0 grind}; paired with \textbf{8/8 failing negative controls} at \texttt{rc=1}) and automated emitter certify \textbf{14/14 standalone code/schedule certificates} (\texttt{108} \texttt{\#print axioms} audits), backed by triple-solver exact distance parity on \texttt{BB72} ($d_X=6$ across \texttt{HiGHS}, \texttt{CP-SAT}, \texttt{Z3}) and \texttt{4/4} \texttt{Z3} SMT invariants. Second, dual Python/C++20 Heisenberg tableau verifiers reject \texttt{36/36} bad-interleaved crosstalk fail-closed, compile correlated Detector Error Models matching \texttt{stim} on \textbf{4,284/4,284 mechanisms} ($\Delta p \le 7.08\times 10^{-6}$), and perform joint Proxima/cutwidth SEC co-design. Third, a zero-dependency header-only C++20 \texttt{AVX-512}/\texttt{AVX2}/Scalar \texttt{ZMM16} Guided-Frontier and $(W,S)$ Sliding-Window decoder enforces zero-FMA parity (\textbf{\texttt{0.00e+00} bit-exact \texttt{f32}/\texttt{f64} drift across 100,000 steps}; \textbf{0 AVX-512/Scalar decoded-coset mismatches}). Fourth, across 10 pre-sealed sweeps ($n_{\text{boot}}=5{,}000$, $B=1$, non-convergences counted as failures), \texttt{guided\_avx512} achieves the lowest LER on every sub-threshold non-zero-failure sweep (\texttt{0/160} on \texttt{Gross144} $Y$-bias; \texttt{2/300} vs.\ \texttt{5/300} \texttt{BP+OSD-0*} on \texttt{BB72} depolarizing) and lower \texttt{p50} latency on low-noise \texttt{SI1000} (\texttt{140.6} vs.\ \texttt{154.3}~$\mu$s/rd), while transparently documenting the 20--386~ms/rd vs.\ 0.5--15.5~ms/rd latency frontier under heavier noise.
-\end{jdabstract}
-
-\jdkpistrip{17 + 14 Lean Certs}{Pure \texttt{Init} 4.37.0 (\texttt{108} cert checks) + \texttt{8/8} \texttt{rc=1} neg}{0.00e+00 Parity}{\texttt{ZMM16} 100k \texttt{f32}/\texttt{f64} bit-exact; \texttt{0} AVX-512/Scalar diffs}{4,284 / 4,284 DEM}{Exact \texttt{stim} DEM ($\Delta p{\le}7.08{\times}10^{-6}$); \texttt{36/36} SEC}{0 / 160 Gross Y-Bias}{Lowest sub-threshold LER; honest \texttt{B=1} latency Pareto}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{assets/fig1_qldpc_hybrid.pdf}
+\jdcaptiontwo{QLDPC-Frontier proof-carrying certification architecture, active-check cutwidth compression, and Y-biased decoding accuracy.}{\textbf{a}, Toroidal qLDPC Tanner-graph geometry flowing into three verified CPU-only (\texttt{0~B} GPU) stages: dual Python/C++20 Heisenberg tableau verification (\texttt{36/36} interleaved crosstalk caught fail-closed; \texttt{4{,}284/4{,}284} exact \texttt{stim} DEM parity), joint Proxima/cutwidth SEC co-design with Pure-\texttt{Init} Lean~4.37.0 core theorems (\texttt{17/17}) and standalone emitted certificates (\texttt{14/14}), and zero-FMA C++20 \texttt{AVX-512} \texttt{ZMM16} Guided-Frontier decoding (\texttt{0.00e+00} bit-exact drift over \texttt{100{,}000} steps). \textbf{b}, Peak active-check cutwidth $\max_t |O_t|$ of $H_Z$ across all six verified qLDPC codes (\texttt{BB72}--\texttt{BB288} and non-abelian \texttt{Mitten300}) comparing natural, Reverse Cuthill--McKee (\texttt{RCM}), and multi-start deadline ordering (compressing \texttt{Gross} from \texttt{72} to \texttt{42} and \texttt{BB288} from \texttt{144} to \texttt{82}). \textbf{c}, Sealed circuit-level logical failures out of \texttt{300} shots on \texttt{BB72} $Y$-biased noise ($p=6\times 10^{-3}, R=3$, non-convergences strictly counted as failures), where \texttt{guided\_avx512} reaches \textbf{20/300} with zero non-convergences versus \texttt{27/300} (\texttt{bp\_osd0*}) and \texttt{34/300} (\texttt{relay\_bp*}).}
+\label{fig:hero}
+\end{figure*}
 
 % ============================================================================
 \section{Introduction: Four Walls Between qLDPC Algebra and Fault-Tolerant Execution}
 \label{sec:intro}
 % ============================================================================
 
-High-rate quantum Low-Density Parity-Check (qLDPC) codes—including IBM's weight-6 Bivariate-Bicycle (BB) ladder~\cite{bravyi2024high} and non-abelian lifted-product constructions~\cite{panteleev2021degenerate} such as rate-$1/5$, weight-9 \texttt{Mitten300} $[[300,60,14]]$ over $C_{10}\times S_3$~\cite{bhardwaj2026mitten}—sharply cut physical-qubit overhead relative to planar surface codes. Translating algebraic parity-check matrices $(H_X, H_Z)$ into trustworthy circuit-level memory execution, however, encounters four sharp walls:
+High-rate quantum Low-Density Parity-Check (qLDPC) codes---including IBM's weight-6 Bivariate-Bicycle (BB) ladder~\cite{bravyi2024high} and non-abelian lifted-product constructions~\cite{panteleev2021degenerate} such as rate-$1/5$, weight-9 \texttt{Mitten300} $[[300,60,14]]$ over $C_{10}\times S_3$~\cite{bhardwaj2026mitten}---sharply cut physical-qubit overhead relative to planar surface codes. Translating algebraic parity-check matrices $(H_X, H_Z)$ into trustworthy circuit-level memory execution, however, encounters four sharp walls:
 \begin{enumerate}
   \item \textbf{Silent Interleaved SEC Crosstalk:} Interleaving X- and Z-syndrome extraction into depth-7 or depth-8 CNOT schedules can pass per-tick qubit-disjointness checks (\texttt{0} gate collisions) while violating the even-overlap commutation invariant, cross-entangling \texttt{36/36} ancillas on \texttt{BB72} and corrupting stabilizer measurements.
   \item \textbf{Hook-Error Degradation \& Active-Check Cutwidth:} Mid-cycle ancilla faults propagate into multi-qubit data hook errors that shrink circuit distance $d_{\text{circ}} < d$, while unoptimized column orderings inflate the active-check frontier $|O_t|$ (\texttt{72} on \texttt{Gross} $H_Z$; \texttt{236} on its 4-round DEM), impeding dynamic-programming coset decoders~\cite{leverrier2026frontier,leverrier2026guided} and motivating joint distance-and-cutwidth SEC scheduling~\cite{zhang2026proxima}.
-  \item \textbf{Iterative Non-Convergence Under Correlated Noise:} Lightweight iterative baselines—disordered-memory \texttt{Relay-BP}~\cite{muller2025relay}, sparse-perturbation \texttt{PriorTilt}~\cite{ye2026priortilt}, and \texttt{BP+OSD-0}~\cite{roffe2020decoding}—achieve low CPU latency yet suffer non-convergences or elevated logical error rates under depolarizing and $Y$-biased ($\eta_Y = 9$) circuit noise unless cross-sector $X\leftrightarrow Z$ correlations and exact coset summation are leveraged.
+  \item \textbf{Iterative Non-Convergence Under Correlated Noise:} Lightweight iterative baselines---disordered-memory \texttt{Relay-BP}~\cite{muller2025relay}, sparse-perturbation \texttt{PriorTilt}~\cite{ye2026priortilt}, and \texttt{BP+OSD-0}~\cite{roffe2020decoding}---achieve low CPU latency yet suffer non-convergences or elevated logical error rates under depolarizing and $Y$-biased ($\eta_Y = 9$) circuit noise unless cross-sector $X\leftrightarrow Z$ correlations and exact coset summation are leveraged.
   \item \textbf{Silent Numerical \& Calibration Drift:} Hardware FMA contractions across SIMD ISAs (\texttt{AVX-512}, \texttt{AVX2}, Scalar) can subtly perturb tie-breaking, while substituting BP lookahead probabilities $q_{j,b}$ into DP transition masses breaks exact coset calibration.
 \end{enumerate}
 
@@ -47,25 +49,26 @@ High-rate quantum Low-Density Parity-Check (qLDPC) codes—including IBM's weigh
 
 Figure~\ref{fig:arch} summarizes the end-to-end proof-carrying pipeline across \texttt{lean/}, \texttt{src/qldpc\_frontier/}, and \texttt{include/qldpc\_frontier/}. Every schedule must clear the fail-closed dual Python/C++20 Heisenberg tableau gate before DEM compilation or Lean certificate emission can proceed.
 
-\begin{figure}[htbp]
+\begin{figure*}[!tb]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\sffamily\footnotesize]
   \draw[rounded corners=3pt,draw=GRBlue,fill=GRBlueSoft,line width=0.8pt]
     (0.0,1.05) rectangle (3.15,2.75);
   \node[align=center,text=GRInk] at (1.575,2.28) {\textbf{Algebraic Codes}\\ \textbf{\& SEC Specs}};
   \node[align=center,text=GRSlate] at (1.575,1.50) {\texttt{BB72}--\texttt{BB288} ($w{=}6$)\\\texttt{Mitten300} ($C_{10}{\times}S_3$)};
 
-  \draw[rounded corners=3pt,draw=GRRed,fill=AnthroIvory,line width=0.8pt]
+  \draw[rounded corners=3pt,draw=AGVioletInk,fill=AGVioletSoft,line width=0.8pt]
     (3.75,1.05) rectangle (7.45,2.75);
   \node[align=center,text=GRInk] at (5.60,2.28) {\textbf{Dual Python/C++20}\\ \textbf{Heisenberg \& DEM Gate}};
   \node[align=center,text=GRSlate] at (5.60,1.50) {Fail-closed \texttt{36/36} catch\\\texttt{4,284/4,284} \texttt{stim} parity};
 
-  \draw[rounded corners=3pt,draw=GRGreen,fill=GRMist,line width=0.8pt]
+  \draw[rounded corners=3pt,draw=GRGreen,fill=AGGreenSoft,line width=0.8pt]
     (8.05,2.05) rectangle (12.05,3.45);
   \node[align=center,text=GRInk] at (10.05,3.05) {\textbf{Exact Distance \& Lean 4.37.0}};
   \node[align=center,text=GRSlate] at (10.05,2.45) {\texttt{HiGHS} / \texttt{CP-SAT} / \texttt{Z3} parity\\17 Core + 14 Emitted Certs};
 
-  \draw[rounded corners=3pt,draw=GRYellow,fill=GRMist,line width=0.8pt]
+  \draw[rounded corners=3pt,draw=AGGoldInk,fill=AGGoldSoft,line width=0.8pt]
     (8.05,0.35) rectangle (12.05,1.75);
   \node[align=center,text=GRInk] at (10.05,1.35) {\textbf{Proxima / Cutwidth Co-Design}};
   \node[align=center,text=GRSlate] at (10.05,0.75) {Depth-7 vs.\ Depth-8 SECs\\Deadline $|O_t|$ + $|b|\le 4$ blocks};
@@ -86,23 +89,23 @@ Figure~\ref{fig:arch} summarizes the end-to-end proof-carrying pipeline across \
     (0.0,-0.32) rectangle (16.55,0.16);
   \node[align=center,text=GRSlate] at (8.275,-0.08)
     {\textbf{Epistemic Walls:} \texttt{H1} 0~B GPU \textperiodcentered\ \texttt{H2} Pure-\texttt{Init} Lean 4.37.0 \textperiodcentered\ \texttt{H3} Fail-Closed SEC \& Exact Mass \textperiodcentered\ \texttt{H4} Zero-FMA Parity \textperiodcentered\ \texttt{H5} Sealed Manifest};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{End-to-end architecture of \texttt{QLDPC-Frontier v1.0.0}. Algebraic CSS codes and SEC specs clear dual Python/C++20 Heisenberg verification before branching into triple-solver distance + Lean~4.37.0 certificate emission and joint Proxima/cutwidth co-design, feeding the C++20 \texttt{AVX-512} \texttt{ZMM16} Guided-Frontier and $(W,S)$ Sliding-Window decoder.}
 \label{fig:arch}
-\end{figure}
+\end{figure*}
 
 \subsection{Bivariate-Bicycle Ladder, Non-Abelian \texttt{Mitten300}, and Frontier Compression}
 
 For the IBM Bivariate-Bicycle family~\cite{bravyi2024high}, let $S_\ell, S_m$ be cyclic right-shift matrices on $\mathbb{F}_2^\ell$ and $\mathbb{F}_2^m$, with $x = S_\ell \otimes I_m$ and $y = I_\ell \otimes S_m$. Weight-3 bivariate polynomials $A = x^{a_1}+y^{a_2}+y^{a_3}$ and $B = y^{b_1}+x^{b_2}+x^{b_3}$ yield commuting $\ell m \times \ell m$ blocks defining weight-6 CSS matrices $H_X = [A \mid B]$ and $H_Z = [B^\top \mid A^\top]$ on $n = 2\ell m$ data qubits. Exact GF(2) RREF constructs canonical symplectic logical operators $(L_X, L_Z)$ satisfying $L_X L_Z^\top = I_k \pmod{2}$ and $H_X L_Z^\top = H_Z L_X^\top = 0$. To test generality beyond abelian rings, \texttt{src/qldpc\_frontier/bb\_codes.py} also builds the non-abelian rate-$1/5$, weight-9 \texttt{Mitten300} $[[300,60,14]]$ lifted-product code over $G = C_{10}\times S_3$ ($|G|=60$, five 60-qubit blocks)~\cite{bhardwaj2026mitten}:
-\begin{equation}
-  H_X = \begin{bmatrix} L(a_0) & 0 & L(a_1) & 0 & R(b_0) \\ 0 & L(a_0) & 0 & L(a_1) & R(b_1) \end{bmatrix}, \qquad
-  H_Z = \begin{bmatrix} R(b_0^\dagger) & R(b_1^\dagger) & 0 & 0 & L(a_0^\dagger) \\ 0 & 0 & R(b_0^\dagger) & R(b_1^\dagger) & L(a_1^\dagger) \end{bmatrix},
-\end{equation}
+\begin{align}
+  H_X &= \setlength{\arraycolsep}{3pt}\begin{bmatrix} L(a_0) & 0 & L(a_1) & 0 & R(b_0) \\ 0 & L(a_0) & 0 & L(a_1) & R(b_1) \end{bmatrix}, \\
+  H_Z &= \setlength{\arraycolsep}{3pt}\begin{bmatrix} R(b_0^\dagger) & R(b_1^\dagger) & 0 & 0 & L(a_0^\dagger) \\ 0 & 0 & R(b_0^\dagger) & R(b_1^\dagger) & L(a_1^\dagger) \end{bmatrix},
+\end{align}
 where left and right regular permutation matrices commute identically by group associativity ($L(a)R(b)=R(b)L(a)$) even though $s\cdot r \neq r\cdot s$ in $S_3$.
 
 Given a parity-check matrix $H \in \mathbb{F}_2^{m \times n}$ and column order $\pi$, check $c$ is \emph{open} after step $t$ iff $\text{first}_\pi(c) \le t < \text{last}_\pi(c)$. Multi-start greedy deadline-cutwidth ordering minimizes $\max_t |O_t|$ (compressing \texttt{Gross} $H_Z$ from \texttt{72} to \texttt{42}, fitting inside one \texttt{uint64\_t}, \texttt{BB288} from \texttt{144} to \texttt{82}, and \texttt{Mitten300} from \texttt{120} to \texttt{86}; Table~\ref{tab:codes}). Checks are then greedily partitioned into disjoint blocks $|b| \le 4$ maximizing weighted overlap $H\,\mathrm{diag}(p)\,H^\top$ so each block has $\le 2^4 = 16$ suffix states matching one 512-bit \texttt{ZMM16} register.
 
-\begin{table}[htbp]
+\begin{table*}[!tb]
 \centering
 \renewcommand{\arraystretch}{1.12}
 \caption{Canonical qLDPC Code Ladder Verified in Suite~A (\texttt{bench/phase1\_benchmark\_results.json}). Every code satisfies \texttt{ortho\_nnz = 0}, $L_X L_Z^\top = I_k$, and $H_X L_Z^\top = H_Z L_X^\top = 0$.}
@@ -110,6 +113,7 @@ Given a parity-check matrix $H \in \mathbb{F}_2^{m \times n}$ and column order $
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llcccc@{}}
 \toprule
+\jdheadrow
 \textbf{Code $[[n,k,d]]$} & \textbf{Algebraic Structure} & \textbf{Rank / Wt} & \textbf{$H_Z$ Nat $\to$ RCM $\to$ DL} & \textbf{DL Mean} & \textbf{Solver Distance ($d_X$)} \\
 \midrule
 \texttt{BB72} $[[72,12,6]]$ & $\ell{=}6,m{=}6$: $x^3{+}y{+}y^2$, $y^3{+}x{+}x^2$ & 30 / 6 & $36 \to 31 \to \mathbf{22}$ & 15.306 & Exact $d_X{=}6$ (\texttt{HiGHS}/\texttt{CP-SAT}/\texttt{Z3}) \\
@@ -120,14 +124,14 @@ Given a parity-check matrix $H \in \mathbb{F}_2^{m \times n}$ and column order $
 \texttt{Mitten300} $[[300,60,14]]$ & Non-abelian $C_{10}\times S_3$ ($|G|{=}60$) & 120 / 9 & $120 \to 101 \to \mathbf{86}$ & 50.650 & Lean cert ($L(a)R(b){=}R(b)L(a)$) \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 % ============================================================================
 \section{Pure-\texttt{Init} Lean~4.37.0 Proof Tower, Certificates \& Triple-Solver Parity}
 \label{sec:lean}
 % ============================================================================
 
-To enforce Wall~\texttt{H2} with zero Mathlib overhead, the formal tower (\texttt{lean/}) targets \texttt{leanprover/lean4:v4.37.0}~\cite{demoura2021lean4} importing strictly \texttt{Init}—zero Mathlib, zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}, zero custom axioms, and zero \texttt{grind}. Every positive module and emitted certificate compiles under \texttt{lake env lean -D warningAsError=true -D warn.sorry=true} and is axiom-audited via \texttt{\#print axioms}.
+To enforce Wall~\texttt{H2} with zero Mathlib overhead, the formal tower (\texttt{lean/}) targets \texttt{leanprover/lean4:v4.37.0}~\cite{demoura2021lean4} importing strictly \texttt{Init}---zero Mathlib, zero \texttt{sorryAx}, zero \texttt{native\_decide}, zero \texttt{Lean.ofReduceBool}, zero \texttt{Lean.trustCompiler}, zero custom axioms, and zero \texttt{grind}. Every positive module and emitted certificate compiles under \texttt{lake env lean -D warningAsError=true -D warn.sorry=true} and is axiom-audited via \texttt{\#print axioms}.
 
 \subsection{Formalized Core Theorems (\texttt{T1}--\texttt{T4}, 17 Audited Theorems)}
 
@@ -138,7 +142,10 @@ For any $n \in \mathbb{N}$ and commuting Boolean matrices $A, B : \mathrm{Fin}\;
 \begin{theorem}[{T2: Pauli-Tableau CNOT Laws, Crosstalk Criterion \& Hook Bound; \texttt{PauliTableauSEC.lean}, 4 audited theorems}]
 Two-qubit \texttt{CNOT} conjugation ($X_c \mapsto X_c X_t$, $Z_t \mapsto Z_c Z_t$) is an involution (\texttt{cnot\_involutive}) preserving the Pauli symplectic form across all $256$ pairs (\texttt{cnot\_\allowbreak preserves\_\allowbreak symplectic}). When an interleaved CSS SEC couples an X-ancilla and Z-ancilla across two shared data qubits $(d_1,d_2)$ in tick orders $(\texttt{xFirst1}, \texttt{xFirst2}) \in \mathrm{Bool}^2$, propagating $X_{\text{ancX}}$ yields zero spurious $X$ crosstalk on $\text{ancZ}$ iff the X-before-Z crossing parity is even:
 \begin{equation}
-  \bigl(\texttt{propagateAncX}\;\texttt{xFirst1}\;\texttt{xFirst2}\bigr).\texttt{ancZ} = \texttt{false} \iff \texttt{xFirst1} = \texttt{xFirst2}
+\begin{aligned}
+  &\bigl(\texttt{propagateAncX}\;\texttt{xFirst1}\;\texttt{xFirst2}\bigr).\texttt{ancZ} = \texttt{false} \\
+  &\qquad \iff \texttt{xFirst1} = \texttt{xFirst2}
+\end{aligned}
 \end{equation}
 (\texttt{interleaved\_\allowbreak sec\_\allowbreak zero\_\allowbreak crosstalk\_\allowbreak iff}, zero axioms). Any single-ancilla fault splitting a weight-6 BB check into $w_{\text{before}} + w_{\text{after}} = 6$ is stabilizer-equivalent to a data error of weight $\min(w_{\text{after}}, w_{\text{before}}) \le 3$ (\texttt{bb\_\allowbreak weight6\_\allowbreak hook\_\allowbreak equiv\_\allowbreak bound}).
 \end{theorem}
@@ -157,9 +164,9 @@ Hamming weight satisfies $\mathrm{wt}(u \oplus v) \le \mathrm{wt}(u) + \mathrm{w
 
 \subsection{Axiom Audit, 8/8 Negative Controls, 14 Emitted Certs \& Triple-Solver Parity}
 
-Table~\ref{tab:lean_tower} audits all 17 core theorems in \texttt{lean/VerifyAxioms.lean} (6 depending on $\emptyset$ axioms; all 17 $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$) alongside all 8 adversarial negative controls in \texttt{lean/neg/*.lean}, each verified in \texttt{tests/test\_lean\_phase0.py} to exit \texttt{rc=1} on genuine kernel elaboration refutation.
+Table~\ref{tab:lean_tower} audits all 17 core theorems in \texttt{lean/\allowbreak VerifyAxioms.lean} (6 depending on $\emptyset$ axioms; all 17 $\subseteq \{\texttt{propext}, \texttt{Classical.\allowbreak choice}, \texttt{Quot.\allowbreak sound}\}$) alongside all 8 adversarial negative controls in \texttt{lean/\allowbreak neg/\allowbreak *.lean}, each verified in \texttt{tests/\allowbreak test\_\allowbreak lean\_\allowbreak phase0.py} to exit \texttt{rc=1} on genuine kernel elaboration refutation.
 
-\begin{table}[htbp]
+\begin{table*}[!tb]
 \centering
 \renewcommand{\arraystretch}{1.10}
 \caption{Phase-0 Pure-\texttt{Init} Lean~4.37.0 Core Tower (\texttt{17/17} audited theorems; 6 zero-axiom) and \texttt{8/8} Failing Negative Controls (\texttt{lean/neg/*.lean}, all verified \texttt{rc=1} elaboration refutations).}
@@ -167,6 +174,7 @@ Table~\ref{tab:lean_tower} audits all 17 core theorems in \texttt{lean/VerifyAxi
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llc@{}}
 \toprule
+\jdheadrow
 \textbf{Module / Theorem or Negative Control File} & \textbf{Verified Mathematical Property or Refuted Bug} & \textbf{Axioms / Status} \\
 \midrule
 \texttt{BivariateCSS.css\_orthogonality\_of\_commuting} & $AB=BA \implies H_X H_Z^\top = 0 \pmod{2}$ for all $n$ & $\emptyset$ (\texttt{rc=0}) \\
@@ -192,13 +200,13 @@ Table~\ref{tab:lean_tower} audits all 17 core theorems in \texttt{lean/VerifyAxi
 \texttt{neg\_t4\_missing\_window\_shift.lean} & Omitting $D_{\text{pre}}e_{\text{pre}}$ shift breaks sliding-window check & \textbf{Refuted (\texttt{rc=1})} \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 Furthermore, \texttt{src/qldpc\_frontier/\allowbreak lean\_emitter.py} generates standalone Pure-\texttt{Init} Lean~4.37.0 certificates invoking \texttt{interleaved\_\allowbreak sec\_\allowbreak zero\_\allowbreak crosstalk\_\allowbreak iff} across all 9 BB monomial overlap pairs (and $C_{10}\times S_3$ associativity + non-abelianity for \texttt{Mitten300}), optionally embedding kernel-checked sparse logical witnesses. All \textbf{14/14 promoted certificates} in \texttt{lean/certs/} (\texttt{108} \texttt{\#print axioms} records; Table~\ref{tab:certs}) verify in 1.05--2.97~s each with zero disallowed axioms.
 
 Independently, \texttt{src/qldpc\_frontier/\allowbreak exact\_distance.py} enforces triple-solver agreement across SciPy \texttt{HiGHS}~\cite{huangfu2018highs}, OR-Tools \texttt{CP-SAT}~\cite{perron2024ortools}, and \texttt{Z3} incremental cardinality SMT~\cite{demoura2008z3}: on \texttt{BB72}, all three prove exact $d_X = 6$ in \texttt{503.8~ms} (\texttt{HiGHS}), \texttt{669.8~ms} (\texttt{CP-SAT}), and \texttt{743.7~ms} (\texttt{Z3}). In parallel, \texttt{z3\_\allowbreak verify\_\allowbreak algebraic\_\allowbreak invariants()} verifies \texttt{4/4} real/integer SMT invariants: \texttt{zmm16\_\allowbreak mass\_\allowbreak conservation = unsat}, \texttt{pruned\_\allowbreak coset\_\allowbreak lower\_\allowbreak bound = unsat}, \texttt{weight6\_\allowbreak hook\_\allowbreak le3 = unsat}, and negative control \texttt{neg\_\allowbreak control\_\allowbreak weight8\_\allowbreak hook\_\allowbreak gt3 = sat} (\texttt{wb2=4, wa2=4}).
 
-\begin{table}[htbp]
+\begin{table*}[!tb]
 \centering
 \renewcommand{\arraystretch}{1.12}
 \caption{All \texttt{14/14} Promoted Standalone Pure-\texttt{Init} Lean~4.37.0 Certificates in \texttt{lean/certs/} (\texttt{108} total \texttt{\#print axioms} audits, \texttt{0} disallowed axioms, \texttt{0} forbidden tokens, verified in CI and via \texttt{qldpc verify-certs}).}
@@ -206,6 +214,7 @@ Independently, \texttt{src/qldpc\_frontier/\allowbreak exact\_distance.py} enfor
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccc@{}}
 \toprule
+\jdheadrow
 \textbf{Code Family} & \textbf{Promoted Standalone Certificate Files (\texttt{lean/certs/Cert\_*.lean})} & \textbf{Certs / Audits} & \textbf{Kernel Witness} & \textbf{Compile Time} \\
 \midrule
 \texttt{BB72} $[[72,12,6]]$ & \texttt{BB72\_ibm\_depth7\_ref} (10), \texttt{BB72\_monomial\_d8\_c005} (7), \texttt{d8\_c011} (10) & 3 / 27 & wt $=6$ (d7, c011) & 1.17--1.22~s \\
@@ -218,7 +227,7 @@ Independently, \texttt{src/qldpc\_frontier/\allowbreak exact\_distance.py} enfor
 \textbf{Total Promoted} & \textbf{14 standalone Pure-\texttt{Init} Lean~4.37.0 certificates (\texttt{100\% PASS})} & \textbf{14 / 108} & \textbf{4 witness certs} & \textbf{1.05--2.97~s} \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 % ============================================================================
 \section{Heisenberg SEC Verification, \texttt{stim} DEM Parity \& Proxima/Cutwidth Co-Design}
@@ -239,7 +248,7 @@ Grounded by Lean Theorem~\texttt{T4b} and Proxima~\cite{zhang2026proxima}, \text
 
 Table~\ref{tab:codesign} reports Suite~B co-design across all five BB codes (\texttt{dem\_rounds=2}, $p=0.003$, \texttt{0.8~s} hook limit). Co-designed depth-8 schedules compress 2-round DEM peak cutwidth substantially on \texttt{BB90} ($97 \to 77$, $-20.6\%$), \texttt{BB108} ($118 \to 90$, $-23.7\%$), and \texttt{Gross} ($156 \to 142$, $-9.0\%$, expanding to $-30.9\%$ from $236 \to 163$ on the 4-round DEM). Evaluating two depth-8 winners head-to-head in Suite~D reveals a real physical trade-off: on \texttt{Gross} (\texttt{gross144\_depol\_p3e3\_r4}), \texttt{monomial\_d8\_c004} maintains \texttt{0/160} failures while cutting \texttt{guided\_avx512} \texttt{p50} latency by \textbf{30.4\%} (\texttt{21.28} vs.\ \texttt{30.58~ms/rd}); on \texttt{BB72} (\texttt{bb72\_depol\_p5e3\_r3}), however, \texttt{monomial\_d8\_c005} lowers \texttt{p50} latency (\texttt{15.63} vs.\ \texttt{21.01~ms/rd}) but incurs higher LER (\texttt{11/300} vs.\ \texttt{2/300} fails) due to extra idle depolarizing noise on distance-6 blocks.
 
-\begin{table}[htbp]
+\begin{table*}[!tb]
 \centering
 \renewcommand{\arraystretch}{1.12}
 \caption{Suite~B Proxima/Cutwidth SEC Co-Design Across the IBM BB Ladder (\texttt{dem\_rounds=2}, $p=0.003$, \texttt{bench/phase1\_benchmark\_results.json}). Every winning depth-8 schedule is certified in Lean~4.37.0 (Table~\ref{tab:certs}).}
@@ -247,6 +256,7 @@ Table~\ref{tab:codesign} reports Suite~B co-design across all five BB codes (\te
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
+\jdheadrow
 \textbf{Code} & \textbf{Cands / Cols} & \textbf{IBM-d7 Cut (Mean)} & \textbf{Best-d7 Cut (Mean)} & \textbf{Best-d8 Sched.\ \& Cut (Mean)} & \textbf{d7 $\to$ d8 Hook $(X,Z)$} & \textbf{d8 Lean} \\
 \midrule
 \texttt{BB72} & 12 / 792 & 79 (56.39) & \texttt{c003}: \textbf{74} (53.60) & \texttt{d8\_c005}: 79 (55.69) & $(7,5)\to(6,6)$ & 1.221~s \\
@@ -256,7 +266,7 @@ Table~\ref{tab:codesign} reports Suite~B co-design across all five BB codes (\te
 \texttt{BB288} & 8 / 3,168 & 223 (165.12) & \texttt{c002}: \textbf{208} (155.58) & \texttt{d8\_c002}: 227 (167.57) & timeout ($0.8$~s cap) & 1.796~s \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 % ============================================================================
 \section{Header-Only C++20 \texttt{AVX-512} \texttt{ZMM16} Guided-Frontier \& Sliding-Window Decoder}
@@ -269,13 +279,16 @@ Five zero-dependency C++20 headers (\texttt{include/\allowbreak qldpc\_frontier/
 
 In Guided Frontier Algorithm~1~\cite{leverrier2026guided}, computing the backward lookahead distribution $P_{t,b}(u)$ for check block $b$ ($|b|\le 4$) applies repeated 16-state XOR-convolutions:
 \begin{equation}
-  P_{t-1,b}[u] \;=\; (1 - q_{t,b}) \, P_{t,b}[u] \;+\; q_{t,b} \, P_{t,b}[u \oplus \mu_{t,b}], \qquad u, \mu_{t,b} \in \{0,\dots,15\},
+\begin{aligned}
+  P_{t-1,b}[u] &= (1 - q_{t,b}) \, P_{t,b}[u] + q_{t,b} \, P_{t,b}[u \oplus \mu_{t,b}], \\
+  u,\ \mu_{t,b} &\in \{0,\dots,15\},
+\end{aligned}
 \end{equation}
 where $q_{t,b}$ is the damped extrinsic BP marginal excluding intra-block messages and $\mu_{t,b}$ encodes column $t$'s incidence on block $b$. Since $2^4=16$ \texttt{float32} lanes fill one 512-bit \texttt{AVX-512} \texttt{ZMM} register, \texttt{zmm16\_xor\_conv.hpp} keeps the entire table register-resident (Figure~\ref{fig:zmm16}): one \texttt{vpermps} (\texttt{\_mm512\_\allowbreak permutexvar\_\allowbreak ps}) with compile-time 64B-aligned table \texttt{kXorPerm.perm16\_i32[mu]} gathers $P[u \oplus \mu]$ across all 16 lanes, followed by explicit non-fused \texttt{vmulps} and \texttt{vaddps}.
 
-Wall~\texttt{H4} disables FMA contraction via \texttt{\#pragma \allowbreak float\_control(\allowbreak precise, on, push)} / \texttt{fp\_contract(off)} (MSVC \texttt{/fp:precise}) and \texttt{FP\_CONTRACT OFF} / \texttt{-ffp-contract=off} (Clang/GCC), paired with runtime \texttt{CPUID + OSXSAVE} dispatch (\texttt{AVX512} $\to$ \texttt{AVX2} $\to$ \texttt{Scalar}). Because most columns have $\mu_{t,b}=0$ for any block $b$, \texttt{LookaheadTables::\allowbreak compute} stores and log-transforms only distinct transitions ($\sim 30\times$ less memory and $\log()$ work).
+Wall~\texttt{H4} disables FMA contraction via \texttt{\#pragma \allowbreak float\_\allowbreak control(\allowbreak precise, on, push)} / \texttt{fp\_\allowbreak contract(off)} (MSVC \texttt{/fp:precise}) and \texttt{FP\_\allowbreak CONTRACT OFF} / \texttt{-ffp-\allowbreak contract=off} (Clang/GCC), paired with runtime \texttt{CPUID + OSXSAVE} dispatch (\texttt{AVX512} $\to$ \texttt{AVX2} $\to$ \texttt{Scalar}). Because most columns have $\mu_{t,b}=0$ for any block $b$, \texttt{LookaheadTables::\allowbreak compute} stores and log-transforms only distinct transitions ($\sim 30\times$ less memory and $\log()$ work).
 
-\begin{figure}[htbp]
+\begin{figure*}[!tb]
 \centering
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[x=1cm,y=1cm,>=stealth,font=\sffamily\footnotesize]
@@ -298,17 +311,17 @@ Wall~\texttt{H4} disables FMA contraction via \texttt{\#pragma \allowbreak float
   \node[align=center,text=GRSlate] at (6.35,1.24) {$P[u \oplus \mu]$ (16 lanes)};
 
   % Box 4: Zero-FMA Mul + Add
-  \draw[rounded corners=2.5pt,draw=GRGreen,fill=GRMist,line width=0.8pt]
+  \draw[rounded corners=2.5pt,draw=GRGreen,fill=AGGreenSoft,line width=0.8pt]
     (8.40,0.75) rectangle (12.60,2.75);
   \node[align=center,text=GRInk] at (10.50,2.38) {\textbf{Zero-FMA \texttt{vmulps + vaddps}}};
   \node[align=center,text=GRSlate] at (10.50,1.78) {$(1-q)\cdot P[u] \;+\; q\cdot P[u\oplus\mu]$};
   \node[align=center,text=GRGreen] at (10.50,1.16) {\texttt{/fp:precise} $\Rightarrow$ \texttt{0.00e+00} drift};
 
   % Box 5: Guided-Frontier DP & Sliding Window
-  \draw[rounded corners=2.5pt,draw=AnthroClay,fill=AnthroIvory,line width=0.8pt]
+  \draw[rounded corners=2.5pt,draw=AGGoldInk,fill=AGGoldSoft,line width=0.8pt]
     (13.25,0.20) rectangle (17.55,2.75);
   \node[align=center,text=GRInk] at (15.40,2.32) {\textbf{Guided-Frontier DP}\\ \textbf{\& $(W,S)$ Sliding Window}};
-  \draw[color=AnthroOat,line width=0.5pt] (13.50,1.88) -- (17.30,1.88);
+  \draw[color=GRBorder,line width=0.5pt] (13.50,1.88) -- (17.30,1.88);
   \node[align=center,text=GRSlate] at (15.40,1.06) {Score $\sigma_t = \log M_t + \sum_b \log P_{t,b}$\\Mass uses \emph{only} true $\tilde{p}_t$ (\texttt{T3f})\\Commit shift $s_{\text{rem}} \oplus D_{\text{pre}}e_{\text{pre}}$};
 
   % Connectors
@@ -320,7 +333,7 @@ Wall~\texttt{H4} disables FMA contraction via \texttt{\#pragma \allowbreak float
 \end{tikzpicture}}
 \caption{Single-register \texttt{AVX-512} \texttt{ZMM16} 16-lane backward suffix XOR-convolution feeding Guided-Frontier DP scoring and $(W,S)$ sliding-window commits. Zero-FMA arithmetic guarantees \texttt{0.00e+00} bit-exact parity vs.\ \texttt{Scalar}, while Wall~\texttt{H3} keeps lookahead guides $q_{t,b}$ strictly out of prefix mass updates $M_t$.}
 \label{fig:zmm16}
-\end{figure}
+\end{figure*}
 
 \subsection{Two-Stage Guided-Frontier Engine, Sliding-Window Commits \& Parity Receipt}
 
@@ -332,7 +345,7 @@ Each syndrome shot $(s_{\text{target}}, s_{\text{helper}})$ traverses a determin
   \item \textbf{Bounded-Latency $(W,S)$ Sliding Window (\texttt{sliding\_\allowbreak window\_\allowbreak decoder.hpp}):} Slices multi-round DEMs into overlapping windows $[w_s, w_s+W)$, compressing peak cutwidth (\texttt{BB72}: $99\to 71$, \texttt{Gross}: $236\to 146$, \texttt{BB288}: $265\to 217$, \texttt{Mitten300}: $325\to 197$), commits faults in $[w_s, w_s+S)$ via MAP witness reconstruction, shifts $s_{\text{rem}} \leftarrow s_{\text{rem}} \oplus D_{\text{commit}} e_{\text{commit}}$ (Theorem~\texttt{T4c}), and verifies final global syndrome zero fail-closed.
 \end{enumerate}
 
-\textbf{Bit-Exact Verification Receipt (Suite~C \& \texttt{test\_simd\_parity.cpp}):} Across \texttt{100,000} randomized XOR-convolution steps, \texttt{AVX512} vs.\ \texttt{Scalar} records \textbf{\texttt{0.00e+00} max error} in both \texttt{f32} and \texttt{f64} (\texttt{bit\_exact = True}, \texttt{0} bit mismatches). Across \texttt{10,000} Stage-2 shots on a cyclic $[[14,6,2]]$ test code—and across the first \texttt{25} shots of all \texttt{10} sealed Phase-1 sweeps (\texttt{250/250})—\texttt{AVX512} vs.\ \texttt{Scalar} records \textbf{\texttt{0} decoded-coset mismatches}. Enabling Wall~\texttt{H3} diagnostic \texttt{corrupt\_\allowbreak weight\_\allowbreak neg\_\allowbreak control} on a non-zero \texttt{BB72} 1-round syndrome shifts $\log Z$ from \texttt{-35.8817} to \texttt{-21.9498}, catching a relative coset-mass error of \textbf{$1.1234\times 10^6$} (paired with exact unpruned $2^{14}$ brute-force verification in \texttt{test\_simd\_parity.cpp}).
+\textbf{Bit-Exact Verification Receipt (Suite~C \& \texttt{test\_\allowbreak simd\_\allowbreak parity.cpp}):} Across \texttt{100,000} randomized XOR-convolution steps, \texttt{AVX512} vs.\ \texttt{Scalar} records \textbf{\texttt{0.00e+00} max error} in both \texttt{f32} and \texttt{f64} (\texttt{bit\_exact = True}, \texttt{0} bit mismatches). Across \texttt{10,000} Stage-2 shots on a cyclic $[[14,6,2]]$ test code---and across the first \texttt{25} shots of all \texttt{10} sealed Phase-1 sweeps (\texttt{250/250})---\texttt{AVX512} vs.\ \texttt{Scalar} records \textbf{\texttt{0} decoded-coset mismatches}. Enabling Wall~\texttt{H3} diagnostic \texttt{corrupt\_\allowbreak weight\_\allowbreak neg\_\allowbreak control} on a non-zero \texttt{BB72} 1-round syndrome shifts $\log Z$ from \texttt{-35.8817} to \texttt{-21.9498}, catching a relative coset-mass error of \textbf{$1.1234\times 10^6$} (paired with exact unpruned $2^{14}$ brute-force verification in \texttt{test\_\allowbreak simd\_\allowbreak parity.cpp}).
 
 % ============================================================================
 \section{Sealed Holdout Benchmarks, Ablations \& Honest Latency Pareto}
@@ -350,7 +363,7 @@ Table~\ref{tab:ler_all} reports all 7 decoders across all 10 sealed sweeps. Thre
   \item \textbf{Iterative Non-Convergence Exposure:} Virtually all failures of \texttt{relay\_bp*} and \texttt{prior\_tilt*} on \texttt{gross144\_ybias} (\texttt{4/4}), \texttt{bb288\_ybias} (\texttt{7/7}, \texttt{2/2}), and \texttt{mitten300\_depol} (\texttt{8/8}, \texttt{13/13}) stem from BP non-convergence, whereas \texttt{bp\_osd0*} and \texttt{guided\_avx512} eliminate or sharply suppress non-convergences.
 \end{enumerate}
 
-\begin{table}[htbp]
+\begin{table*}[!tb]
 \centering
 \renewcommand{\arraystretch}{1.10}
 \caption{Complete 10-Sweep Sealed Phase-1 Logical Failure Counts \texttt{Fail/N (NC)} ($n_{\text{boot}}=5{,}000$, cluster size $10$; \texttt{bench/phase1\_benchmark\_results.json}). Non-convergences (\texttt{NC}) are strictly counted as logical failures.}
@@ -358,6 +371,7 @@ Table~\ref{tab:ler_all} reports all 7 decoders across all 10 sealed sweeps. Thre
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
+\jdheadrow
 \textbf{Sealed Sweep (Code, Noise, $p$, $R$)} & \textbf{\texttt{guided}} & \textbf{\texttt{sw\_win}} & \textbf{\texttt{1-sect}} & \textbf{\texttt{unguided}} & \textbf{\texttt{relay\_bp*}} & \textbf{\texttt{prior\_t*}} & \textbf{\texttt{bp\_osd0*}} \\
 \midrule
 \texttt{bb72\_si1000\_p2e3\_r3} ($N{=}300$) & \textbf{1/300 (0)} & \textbf{1/300 (0)} & 2/300 (0) & 75/300 (0) & 2/300 (1) & 2/300 (1) & \textbf{1/300 (0)} \\
@@ -375,20 +389,20 @@ Table~\ref{tab:ler_all} reports all 7 decoders across all 10 sealed sweeps. Thre
 \texttt{mitten300\_ybias\_p3e3\_r3} ($N{=}60$)$^\dagger$ & 56/60 (0) & 60/60 (0) & 59/60 (3) & 60/60 (60) & 57/60 (57) & 59/60 (59) & 57/60 (0) \\
 \bottomrule
 \end{tabular}}
-\vspace{3pt}
-{\raggedright\footnotesize\color{GRSlate}$^\dagger$Above-threshold operating point ($\mathrm{LER}_{\text{rd}} \in [0.595, 1.000]$). Selected bootstrap $P(\texttt{guided}<\text{baseline})$: \texttt{bb72\_depol} vs.\ \texttt{relay\_bp*} $0.9972$, \texttt{prior\_t*} $0.9878$, \texttt{1-sect} $0.9894$; \texttt{bb72\_ybias} vs.\ \texttt{relay\_bp*}/\texttt{prior\_t*} $1.0000$, \texttt{1-sect} $0.9994$; \texttt{gross144\_ybias} vs.\ \texttt{prior\_t*} $0.9900$, \texttt{1-sect} $0.9968$; \texttt{bb288\_ybias} vs.\ \texttt{relay\_bp*} $1.0000$; \texttt{mitten300\_depol} vs.\ \texttt{relay\_bp*} $0.9860$, \texttt{prior\_t*} $1.0000$, \texttt{1-sect} $0.9842$.\par}
-\end{table}
+\par\vspace{3pt}
+\begin{minipage}{\textwidth}\raggedright\footnotesize\color{GRSlate}$^\dagger$Above-threshold operating point ($\mathrm{LER}_{\text{rd}} \in [0.595, 1.000]$). Selected bootstrap $P(\texttt{guided}<\text{baseline})$: \texttt{bb72\_depol} vs.\ \texttt{relay\_bp*} $0.9972$, \texttt{prior\_t*} $0.9878$, \texttt{1-sect} $0.9894$; \texttt{bb72\_ybias} vs.\ \texttt{relay\_bp*}/\texttt{prior\_t*} $1.0000$, \texttt{1-sect} $0.9994$; \texttt{gross144\_ybias} vs.\ \texttt{prior\_t*} $0.9900$, \texttt{1-sect} $0.9968$; \texttt{bb288\_ybias} vs.\ \texttt{relay\_bp*} $1.0000$; \texttt{mitten300\_depol} vs.\ \texttt{relay\_bp*} $0.9860$, \texttt{prior\_t*} $1.0000$, \texttt{1-sect} $0.9842$.\end{minipage}
+\end{table*}
 
 \subsection{Honest \texorpdfstring{$B=1$}{B=1} Accuracy-vs-Latency Pareto Analysis}
 
 Table~\ref{tab:latency} contrasts exact single-shot ($B=1$) per-round latency (\texttt{p50}/\texttt{p99} in $\mu\text{s/rd}$), Stage-1 acceptance (\texttt{S1}), and DEM cutwidth across all 10 sweeps, exposing a sharp bimodal Pareto frontier:
 \begin{itemize}
   \item \textbf{Where \texttt{guided\_avx512} Wins on Both LER and Median Latency:} Under low-noise \texttt{SI1000} (\texttt{bb72\_si1000\_p2e3\_r3}), \texttt{65.0\%} of shots pass Stage-1 BP, delivering \textbf{\texttt{140.6}~$\mu$s/rd \texttt{p50}} vs.\ \texttt{154.3}~$\mu$s/rd for \texttt{bp\_osd0*} (\texttt{157.2}/\texttt{169.6}~$\mu$s/rd for \texttt{relay\_bp*}/\texttt{prior\_tilt*}) at identical \texttt{1/300} LER.
-  \item \textbf{Where Heuristic \texttt{bp\_osd0*} Dominates on Latency:} Once noise pushes Stage-1 acceptance below $50\%$ (21.0\%--48.1\%), median shots invoke Stage-2 bidirectional DP, costing 20.5--386.1~ms/rd \texttt{p50} (63.9--2,778.6~ms/rd \texttt{p99}) vs.\ 0.53--15.48~ms/rd \texttt{p50} (1.66--25.24~ms/rd \texttt{p99}) for \texttt{bp\_osd0*}—a 25$\times$--50$\times$ median latency advantage when exact coset accuracy is not critical or where both tie at \texttt{0} failures (\texttt{gross144\_depol}, \texttt{bb288\_depol}, \texttt{bb288\_ybias}).
+  \item \textbf{Where Heuristic \texttt{bp\_osd0*} Dominates on Latency:} Once noise pushes Stage-1 acceptance below $50\%$ (21.0\%--48.1\%), median shots invoke Stage-2 bidirectional DP, costing 20.5--386.1~ms/rd \texttt{p50} (63.9--2,778.6~ms/rd \texttt{p99}) vs.\ 0.53--15.48~ms/rd \texttt{p50} (1.66--25.24~ms/rd \texttt{p99}) for \texttt{bp\_osd0*}---a 25$\times$--50$\times$ median latency advantage when exact coset accuracy is not critical or where both tie at \texttt{0} failures (\texttt{gross144\_depol}, \texttt{bb288\_depol}, \texttt{bb288\_ybias}).
   \item \textbf{Sliding-Window Scaling:} On \texttt{BB72} depolarizing/$Y$-bias, \texttt{sliding\_\allowbreak window\_\allowbreak avx512} ($W=3, S=1$) reduces \texttt{p50} (\texttt{14.73} vs.\ \texttt{21.01~ms/rd}; \texttt{17.95} vs.\ \texttt{20.54~ms/rd}) with slight LER increase (\texttt{3} vs.\ \texttt{2}; \texttt{25} vs.\ \texttt{20}). On 4-round \texttt{Gross}/\texttt{BB288} ($R=4 \approx W=3$), running overlapping windows costs more CPU time than a single full-block sweep; sliding-window savings materialize at longer horizons $R \gg W$.
 \end{itemize}
 
-\begin{table}[htbp]
+\begin{table*}[!tb]
 \centering
 \renewcommand{\arraystretch}{1.04}
 \caption{Honest $B=1$ Single-Shot Per-Round Latency Pareto ($\mu\text{s/rd}$), Stage-1 Acceptance (\texttt{S1}), and DEM Cutwidth (\texttt{Full $\to$ Win}) across All 10 Sealed Sweeps (\texttt{bench/phase1\_benchmark\_report.md}).}
@@ -396,6 +410,7 @@ Table~\ref{tab:latency} contrasts exact single-shot ($B=1$) per-round latency (\
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccrrrrrr@{}}
 \toprule
+\jdheadrow
 \textbf{Sealed Sweep} & \textbf{Cutwidth} & \textbf{S1} & \textbf{\texttt{guided} p50} & \textbf{\texttt{guided} p99} & \textbf{\texttt{sw\_win} p50} & \textbf{\texttt{bp\_osd0*} p50} & \textbf{\texttt{bp\_osd0*} p99} & \textbf{LER Winner} \\
 \midrule
 \texttt{bb72\_si1000\_p2e3\_r3} & $99 \to 71$ & 65.0\% & \textbf{140.6} & 27,524.5 & 533.0 & 154.3 & \textbf{1,352.0} & Tie (\texttt{1/300}) \\
@@ -410,7 +425,7 @@ Table~\ref{tab:latency} contrasts exact single-shot ($B=1$) per-round latency (\
 \texttt{mitten300\_ybias\_p3e3\_r3} & $325 \to 197$ & 0.0\% & 2,019,989.9 & 5,586,446.9 & 981,417.6 & \textbf{23,527.9} & \textbf{32,543.6} & Above thresh. \\
 \bottomrule
 \end{tabular}}
-\end{table}
+\end{table*}
 
 \begin{jdcallout}{Honest Regime Boundaries \& Scope Limitations}
 \begin{enumerate}[itemsep=0.8pt,topsep=0.5pt,parsep=0pt]
@@ -422,31 +437,25 @@ Table~\ref{tab:latency} contrasts exact single-shot ($B=1$) per-round latency (\
 \end{enumerate}
 \end{jdcallout}
 
-% ============================================================================
-\section{Reproducibility, Artifact Availability \& Disclosures}
-\label{sec:repro}
-% ============================================================================
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Hardware \& Policy}{CPU-only (\texttt{CUDA\_VISIBLE\_DEVICES=-1}, \texttt{0~B} GPU, Ollama \texttt{size\_vram=0}); header-only C++20 \texttt{AVX-512} \texttt{ZMM16} zero-FMA (\texttt{/fp:precise}).}
+  \jdreportrow{Formal Proofs}{17/17 Pure-\texttt{Init} Lean~4.37.0 core theorems (6 zero-axiom), 8/8 failing negative controls (\texttt{rc=1}), 14/14 emitted certs (\texttt{108} axiom audits), and 4/4 Z3 SMT checks.}
+  \jdreportrow{Parity \& DEM}{Exact triple-solver \texttt{BB72} distance $d_X=6$ (\texttt{HiGHS}/\texttt{CP-SAT}/\texttt{Z3}); \texttt{4,284/4,284} \texttt{stim} DEM parity; \texttt{0.00e+00} drift over \texttt{100{,}000} SIMD steps (\texttt{0} coset diffs).}
+  \jdreportrow{Sealed Sweeps}{10 pre-sealed sweeps ($n_{\mathrm{boot}}=5{,}000$, $B=1$, non-convergences counted as failures); lowest sub-threshold LER (\texttt{0/160} \texttt{Gross} $Y$-bias, \texttt{2/300} \texttt{BB72} depol.).}
+\end{jdreportingcard}
 
-Every Lean~4.37.0 proof, emitted certificate, C++20 SIMD parity harness, triple-solver check, \texttt{stim}/\texttt{ldpc} parity test, and sealed benchmark ledger is archived in \texttt{inSeas0n/qldpc-frontier} (\texttt{v1.0.0}, Version DOI \href{https://doi.org/10.5281/zenodo.25275054}{\texttt{10.5281/zenodo.25275054}}; Concept DOI \href{https://doi.org/10.5281/zenodo.25275053}{\texttt{10.5281/zenodo.25275053}}). All checks reproduce strictly on CPU (\texttt{0~B} GPU):
-\begin{tcolorbox}[colback=GRMist,colframe=GRBorder,boxrule=0.5pt,arc=2.5pt,left=8pt,right=8pt,top=4.5pt,bottom=4.5pt,before skip=4pt,after skip=5pt]
-\footnotesize\ttfamily
-export CUDA\_VISIBLE\_DEVICES=-1 \&\& sha256sum -c SHA256SUMS.txt\\
-lake -d lean build \&\& lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean\\
-uv sync --extra dev --extra bench \&\& uv run --no-sync python -m pytest -v\\
-uv run --no-sync qldpc verify-certs \&\& uv run --no-sync qldpc audit-summary
-\end{tcolorbox}
+\natavail{Reproducibility}{All Lean~4.37.0 proofs, emitted certificates, C++20 SIMD parity checks, triple-solver distance checks, \texttt{stim}/\texttt{ldpc} parity tests, and sealed sweeps reproduce strictly on CPU (\texttt{CUDA\_VISIBLE\_DEVICES=-1}) via \texttt{sha256sum -c SHA256SUMS.txt}, \texttt{lake -d lean build \&\& lake -d lean env lean -D warningAsError=true -D warn.sorry=true lean/VerifyAxioms.lean}, \texttt{uv sync --extra dev --extra bench \&\& uv run --no-sync python -m pytest -v}, and \texttt{uv run --no-sync qldpc verify-certs \&\& uv run --no-sync qldpc audit-summary}.}
 
-\paragraph{Hybrid Licensing.} Code (\texttt{src/}, \texttt{include/}, \texttt{cpp/}, \texttt{bench/*.py}, \texttt{tests/}) is licensed under the \textbf{MIT License} (\texttt{LICENSE}). Formal Lean~4.37.0 proofs, emitted certificates (\texttt{lean/}), and sealed benchmark data (\texttt{bench/*.json}, \texttt{bench/*.md}) are dedicated under \textbf{CC0~1.0 Universal} (\texttt{LICENSE-DATA-CC0}). This monograph and its diagrams (\texttt{paper/}) are licensed under \textbf{CC-BY-4.0} (\texttt{LICENSE-DOCS-CC-BY-4.0}).
+\natavail{Code, proof, and data availability}{Source code, Pure-\texttt{Init} Lean~4.37.0 proofs, emitted certificates, and sealed benchmark ledgers are archived at \url{https://github.com/inSeas0n/qldpc-frontier} (Zenodo Version DOI \href{https://doi.org/10.5281/zenodo.25275054}{10.5281/zenodo.25275054}; Concept DOI \href{https://doi.org/10.5281/zenodo.25275053}{10.5281/zenodo.25275053}). Code (\texttt{src/}, \texttt{include/}, \texttt{cpp/}, \texttt{bench/*.py}, \texttt{tests/}) is licensed under MIT (\texttt{LICENSE}), formal proofs and sealed benchmark data under CC0-1.0 (\texttt{LICENSE-DATA-CC0}), and this manuscript and diagrams under CC-BY-4.0 (\texttt{LICENSE-DOCS-CC-BY-4.0}).}
 
-\paragraph{AI Assistance Disclosure.} Author Jordan D.\ Endres used \textbf{Gemini~4 Neon~xHigh} for drafting, refactoring, and verification automation; all theorems, emitted certificates, C++20 kernels, and sealed benchmark numbers were independently machine-checked via Lean~4.37.0, \texttt{Z3}, \texttt{HiGHS}, \texttt{CP-SAT}, \texttt{stim}, \texttt{ldpc}, and \texttt{pytest}.
-
-\paragraph{Affiliation Disclaimer.} Independent research by Jordan D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
+\natavail{AI assistance and affiliation disclaimer}{Author Jordan~D.\ Endres used Gemini~4 Neon~xHigh for drafting, refactoring, and verification automation; all 17 core theorems, 14 emitted certificates, 8 failing negative controls, C++20 \texttt{ZMM16} kernels, and sealed benchmark numbers were independently machine-checked via Lean~4.37.0, \texttt{Z3}, \texttt{HiGHS}, \texttt{CP-SAT}, \texttt{stim}, \texttt{ldpc}, and \texttt{pytest}. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. This manuscript is a self-published independent preprint; any references to Gemini or Google products denote third-party tools used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
 
 {\footnotesize
-\let\oldthebibliography\thebibliography
-\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0.6pt}\setlength{\parskip}{0pt}}
 \bibliographystyle{plain}
 \bibliography{references}
 }
 
+\balance
 \end{document}
