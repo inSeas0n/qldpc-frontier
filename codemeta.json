@@ -10,7 +10,8 @@
   "url": "https://jordanendres.com",
   "license": [
     "https://spdx.org/licenses/MIT",
-    "https://spdx.org/licenses/CC0-1.0"
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
   ],
   "identifier": "https://doi.org/10.5281/zenodo.25275054",
   "programmingLanguage": [

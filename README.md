@@ -23,7 +23,7 @@
 
 **Pure-`Init` Lean 4.37.0 Proof Tower + `14` Emitted Code/Schedule Certificates + Proxima/Cutwidth SEC Co-Design + Header-Only `C++20 AVX-512` `ZMM16` Guided-Frontier & Sliding-Window Decoder (Strictly `0 B` GPU)**
 
-Author: **Jordan D. Endres** (`Independent Researcher`, ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X), [jordanendres.com](https://jordanendres.com))
+Author: **Jordan D. Endres** (`Independent Researcher`, ORCID [0009-0007-1081-324X](https://orcid.org/0009-0007-1081-324X), [jordanendres.com](https://jordanendres.com)) · **Preprint:** [Technical Monograph PDF (`v1.0.0`)](https://github.com/inSeas0n/qldpc-frontier/releases/download/v1.0.0/qldpc-frontier-v1.0.0.pdf) ([LaTeX Source](paper/main.tex), CC-BY-4.0)
 
 > **Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
 
@@ -124,6 +124,6 @@ uv run --no-sync python -m pytest -v
 
 ## License, AI Disclosure & Citation
 
-- **Hybrid Licensing:** Code (`src/`, `include/`, `cpp/`, `bench/*.py`, `tests/`) is licensed under the **[MIT License](LICENSE)**; formal Lean 4.37.0 proofs, emitted certificates (`lean/`), and sealed benchmark data (`bench/*.json`, `bench/*.md`) are dedicated to the public domain under **[CC0 1.0 Universal](LICENSE-DATA-CC0)**.
+- **Hybrid Licensing:** Code (`src/`, `include/`, `cpp/`, `bench/*.py`, `tests/`) is licensed under the **[MIT License](LICENSE)**; formal Lean 4.37.0 proofs, emitted certificates (`lean/`), and sealed benchmark data (`bench/*.json`, `bench/*.md`) are dedicated to the public domain under **[CC0 1.0 Universal](LICENSE-DATA-CC0)**; the technical monograph preprint (`paper/`) is licensed under **[CC BY 4.0](LICENSE-DOCS-CC-BY-4.0)**.
 - **AI Assistance Disclosure:** Author Jordan D. Endres used **Gemini 4 Neon xHigh** for drafting, refactoring, and verification automation; all theorems, certificates, C++20 kernels, and sealed benchmark numbers were independently machine-checked via Lean 4.37.0, Z3, HiGHS, CP-SAT, Stim, and pytest.
-- **Citation:** See [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json).
+- **Preprint & Citation:** Download the 10-page arXiv-ready [Technical Monograph PDF (`v1.0.0`)](https://github.com/inSeas0n/qldpc-frontier/releases/download/v1.0.0/qldpc-frontier-v1.0.0.pdf) (source: [`paper/main.tex`](paper/main.tex)). See [`CITATION.cff`](CITATION.cff) and [`codemeta.json`](codemeta.json).
