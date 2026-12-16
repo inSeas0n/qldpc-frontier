@@ -3,6 +3,14 @@ message: "If you use QLDPC-Frontier or its Lean 4.37.0 proofs/certificates, plea
 title: "QLDPC-Frontier: Proof-Carrying Quantum LDPC Circuit-Distance Certification, Proxima/Cutwidth SEC Co-Design & AVX-512 ZMM16 Guided-Frontier Sliding-Window Decoder"
 version: "1.0.0"
 date-released: "2026-12-16"
+doi: "10.5281/zenodo.25275054"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25275054"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25275053"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 type: software
 authors:
   - family-names: "Endres"
