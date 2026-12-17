@@ -110,7 +110,14 @@ is strictly bounded by `≤ 3`.
 -/
 theorem bb_weight6_hook_equiv_bound (w_before w_after : Nat) (h : w_before + w_after = 6) :
     Nat.min w_after w_before ≤ 3 := by
-  simp only [Nat.min_def]
-  split <;> omega
+  by_cases h1 : w_before ≤ 3
+  · exact Nat.le_trans (Nat.min_le_right w_after w_before) h1
+  · by_cases h2 : w_after ≤ 3
+    · exact Nat.le_trans (Nat.min_le_left w_after w_before) h2
+    · have hb : 4 ≤ w_before := Nat.gt_of_not_le h1
+      have ha : 4 ≤ w_after := Nat.gt_of_not_le h2
+      have hsum : 8 ≤ w_before + w_after := Nat.add_le_add hb ha
+      rw [h] at hsum
+      exact False.elim (Nat.not_succ_le_self 6 (Nat.le_trans (Nat.le_succ 7) hsum))
 
 end QLDPCFrontier.PauliTableauSEC

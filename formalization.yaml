@@ -1,0 +1,222 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "QLDPC-Frontier: Proof-Carrying Quantum LDPC Circuit-Distance Certification, Proxima/Cutwidth SEC Co-Design & AVX-512 ZMM16 Guided-Frontier Sliding-Window Decoder"
+  description: >-
+    Pure Init-only Lean 4 (v4.37.0, 0 Mathlib) formalization proving all four core theorem
+    families (T1-T4, 17 theorems) plus first-principles certified Bivariate-Bicycle (BB72-BB288)
+    and non-abelian Mitten300 (C_10 x S_3) CSS orthogonality, interleaved SEC zero-crosstalk, and
+    undetectable logical distance upper-bound witnesses (BB72 d_X <= 6, BB90 d_X <= 10 with dual
+    wt-10 Z-logical, BB108 d_X <= 10). Restated and axiom-pinned in lean/Challenge.lean (33 audited theorems,
+    strictly <= {propext, Quot.sound}, 0 Classical.choice, 0 sorryAx, 0 native_decide),
+    independently replayed end-to-end across 5 kernels (Lean 4.37.0, leanchecker-paranoid,
+    nanoda_bin, con-leche, con-ron) and paired with 8 failing negative controls (lean/neg/) and
+    14 pre-emitted code/schedule certificates (lean/certs/).
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "cs.LO"
+    - "cs.IT"
+  msc2020:
+    - "81P70"
+    - "81P73"
+    - "94B05"
+    - "68V15"
+
+sources:
+  - title: "QLDPC-Frontier: Proof-Carrying Quantum LDPC Circuit-Distance Certification, Proxima/Cutwidth SEC Co-Design & AVX-512 ZMM16 Guided-Frontier Sliding-Window Decoder"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25275054"
+    type: "article"
+    location: "Sections 2-3 (Theorems T1-T4 and Certified BB72/BB90/BB108/Gross/BB288/Mitten300 Claims)"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: "Concept DOI: https://doi.org/10.5281/zenodo.25275053; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent qLDPC development using Pure-Init Lean 4.37.0 with zero Mathlib
+      and zero Classical.choice.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.37.0 Lake build, #guard_msgs constructive axiom pinning, 8/8 negative controls, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.37.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, proof architecture, and verification gates were directed and reviewed by
+    Jordan D. Endres with AI assistance from Gemini 4 Neon xHigh; all Lean 4.37.0 theorems,
+    negative controls, and independent external kernel replays (leanchecker-paranoid, nanoda_bin,
+    con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by, or
+    officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature
+    Portfolio.
+
+status:
+  scope: >-
+    Covers 22 positive Pure-Init Lean 4.37.0 files (189 positive theorems, 0 sorry, 0 Mathlib)
+    and 8 failing negative controls (lean/neg/). The minimal-import Challenge.lean audits 33
+    theorems spanning T1-T4 (17 core theorems) and first-principles certified BB72-BB288 &
+    Mitten300 witnesses (16 theorems), all strictly constructive (<= {propext, Quot.sound},
+    0 Classical.choice). Also includes 14 pre-emitted standalone code/schedule certificates in
+    lean/certs/.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.37.0"
+  challenge_file: "lean/Challenge.lean"
+  verification_command: "cd lean && lake build && agy-verify publish-audit --repo qldpc-frontier --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "QLDPCFrontier.BivariateCSS.css_orthogonality_of_commuting"
+      file: "lean/BivariateCSS.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.BivariateCSS.cyclic_bb_css_orthogonal"
+      file: "lean/BivariateCSS.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.PauliTableauSEC.cnot_preserves_symplectic"
+      file: "lean/PauliTableauSEC.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.PauliTableauSEC.interleaved_sec_zero_crosstalk_iff"
+      file: "lean/PauliTableauSEC.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.PauliTableauSEC.bb_weight6_hook_equiv_bound"
+      file: "lean/PauliTableauSEC.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.GuidedFrontierDP.zmm16_xor_conv_conserves_mass"
+      file: "lean/GuidedFrontierDP.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.GuidedFrontierDP.pruned_coset_lower_bound"
+      file: "lean/GuidedFrontierDP.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.SlidingWindowAndProximity.proxima_proximity_upper_bound"
+      file: "lean/SlidingWindowAndProximity.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.SlidingWindowAndProximity.sliding_window_residual_invariance"
+      file: "lean/SlidingWindowAndProximity.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.CertifiedBBWitnesses.bb_css_orthogonal"
+      file: "lean/CertifiedBBWitnesses.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.CertifiedBBWitnesses.bb72_distance_upper_bound_6"
+      file: "lean/CertifiedBBWitnesses.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.CertifiedBBWitnesses.bb90_distance_upper_bound_10"
+      file: "lean/CertifiedBBWitnesses.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.CertifiedBBWitnesses.bb108_distance_upper_bound_10"
+      file: "lean/CertifiedBBWitnesses.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.CertifiedBBWitnesses.ibm_depth7_sec_zero_crosstalk"
+      file: "lean/CertifiedBBWitnesses.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+    - declaration: "QLDPCFrontier.CertifiedBBWitnesses.mitten300_left_right_commutes"
+      file: "lean/CertifiedBBWitnesses.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Core T1-T4 theorems and certified BB72/BB90/BB108/Gross/BB288/Mitten300 algebraic & distance
+    upper-bound witnesses in lean/Challenge.lean are 100% Pure-Init constructive (0 Mathlib,
+    0 Classical.choice). Exact distance lower bounds (e.g., BB72 exact d_X = 6) are established
+    by triple-solver agreement across HiGHS, OR-Tools CP-SAT, and Z3 in Python/C++ rather than
+    inside Lean, while Lean directly certifies the matching undetectable logical upper-bound
+    witnesses from first principles of the GF(2) parity-check matrices H_X and H_Z. Empirical
+    Stim/AVX-512 decoder benchmarks in bench/ are separately SHA-256 pinned and not claimed as
+    Lean theorems.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified end-to-end via Pure-Init Lean 4.37.0 Lake build (33 jobs, 0 sorry), strict
+    Challenge.lean #guard_msgs constructive axiom pinning (33/33 theorems <= {propext, Quot.sound}),
+    isolated scratch axiom-pollution rejection tests (sorry and Classical.choice both fail lake
+    build), 8/8 failing negative controls (lean/neg/), full pytest suite (0 B GPU), and
+    agy-verify publish-audit --paranoid --palomar-ready passing all 5 kernels
+    (lean-kernel-challenge, leanchecker-paranoid, nanoda_bin, con-leche, con-ron).
+
+alignment:
+  namespace: "QLDPCFrontier"
+  statements:
+    - source: "Paper Theorem T1 (GF(2) Bivariate Cyclic Algebra & CSS Orthogonality)"
+      lean: "QLDPCFrontier.BivariateCSS.{css_orthogonality_of_commuting,shiftMat_comm,cyclic_bb_css_orthogonal,witness_422_symplectic}"
+      file: "lean/BivariateCSS.lean"
+      status: "Proved"
+    - source: "Paper Theorem T2 (Pauli-Tableau CNOT Propagation, SEC Crosstalk & Weight-6 Hook Bound)"
+      lean: "QLDPCFrontier.PauliTableauSEC.{cnot_involutive,cnot_preserves_symplectic,interleaved_sec_zero_crosstalk_iff,bb_weight6_hook_equiv_bound}"
+      file: "lean/PauliTableauSEC.lean"
+      status: "Proved"
+    - source: "Paper Theorem T3 (ZMM16 XOR-Convolution Mass Conservation & Zero-Bias Coset DP)"
+      lean: "QLDPCFrontier.GuidedFrontierDP.{xorFin16_involutive,sum16_xor_invariant,zmm16_xor_conv_conserves_mass,coset_merge_distributes,pruned_coset_lower_bound,corrupted_weight_breaks_exact_coset}"
+      file: "lean/GuidedFrontierDP.lean"
+      status: "Proved"
+    - source: "Paper Theorem T4 (DEM Proximity Distance Upper-Bound & Sliding-Window Residual Invariance)"
+      lean: "QLDPCFrontier.SlidingWindowAndProximity.{hammingWeight_xor_le_add,proxima_proximity_upper_bound,sliding_window_residual_invariance}"
+      file: "lean/SlidingWindowAndProximity.lean"
+      status: "Proved"
+    - source: "Certified BB72/BB90/BB108/Gross/BB288 CSS Orthogonality, Distance Witnesses & Mitten300"
+      lean: "QLDPCFrontier.CertifiedBBWitnesses.{bb_css_orthogonal,bb72_distance_upper_bound_6,bb90_distance_upper_bound_10,bb108_distance_upper_bound_10,ibm_depth7_sec_zero_crosstalk,mitten300_left_right_commutes}"
+      file: "lean/CertifiedBBWitnesses.lean"
+      status: "Proved"

@@ -1,0 +1,73 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "QLDPCFrontier",
+  "theorem_names": [
+    "QLDPCFrontier.BivariateCSS.css_orthogonality_of_commuting",
+    "QLDPCFrontier.BivariateCSS.shiftMat_comm",
+    "QLDPCFrontier.BivariateCSS.cyclic_bb_css_orthogonal",
+    "QLDPCFrontier.BivariateCSS.witness_422_symplectic",
+    "QLDPCFrontier.PauliTableauSEC.cnot_involutive",
+    "QLDPCFrontier.PauliTableauSEC.cnot_preserves_symplectic",
+    "QLDPCFrontier.PauliTableauSEC.interleaved_sec_zero_crosstalk_iff",
+    "QLDPCFrontier.PauliTableauSEC.bb_weight6_hook_equiv_bound",
+    "QLDPCFrontier.GuidedFrontierDP.xorFin16_involutive",
+    "QLDPCFrontier.GuidedFrontierDP.sum16_xor_invariant",
+    "QLDPCFrontier.GuidedFrontierDP.zmm16_xor_conv_conserves_mass",
+    "QLDPCFrontier.GuidedFrontierDP.coset_merge_distributes",
+    "QLDPCFrontier.GuidedFrontierDP.pruned_coset_lower_bound",
+    "QLDPCFrontier.GuidedFrontierDP.corrupted_weight_breaks_exact_coset",
+    "QLDPCFrontier.SlidingWindowAndProximity.hammingWeight_xor_le_add",
+    "QLDPCFrontier.SlidingWindowAndProximity.proxima_proximity_upper_bound",
+    "QLDPCFrontier.SlidingWindowAndProximity.sliding_window_residual_invariance",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb_css_orthogonal",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb72_css_orthogonal",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb90_css_orthogonal",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb108_css_orthogonal",
+    "QLDPCFrontier.CertifiedBBWitnesses.gross_css_orthogonal",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb288_css_orthogonal",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb72_lz_commutes_hx",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb72_distance_upper_bound_6",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb90_lz_commutes_hx",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb90_lz_weight_10",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb90_distance_upper_bound_10",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb108_lz_commutes_hx",
+    "QLDPCFrontier.CertifiedBBWitnesses.bb108_distance_upper_bound_10",
+    "QLDPCFrontier.CertifiedBBWitnesses.ibm_depth7_sec_zero_crosstalk",
+    "QLDPCFrontier.CertifiedBBWitnesses.mitten300_left_right_commutes",
+    "QLDPCFrontier.CertifiedBBWitnesses.mitten300_c10xs3_nonabelian"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean",
+  "lean_toolchain": "leanprover/lean4:v4.37.0",
+  "challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "ea637f54078571a49519579741fbaf917fcb949745bcbe899f03a429466829c7",
+  "file_sha256": {
+    "lean/Challenge.lean": "5ed7452b109718a14a4f31e1c748b5cd71f6872891b4b050d6f2f35e91f05e31",
+    "lean/QLDPCFrontier.lean": "8d30f8d3ffddfcd4dc43b897453099e0b450ab416b98a291a9b4fa3e4b1a2992",
+    "lean/CertifiedBBWitnesses.lean": "4f0a9afb955b32292c7f04f238e376df651f634035e98f9f7df51fcb03dde325",
+    "lean/lean-toolchain": "32041a819f6cae66777e74d0192fe085aca70cf6933c88130ce8a5a15166341e",
+    "lean/lakefile.toml": "9b22fe6b9b7ed3a57e7ccb3c1f5e10f660f6be19502eb2e990a58541bad38242",
+    "lean/lake-manifest.json": "4a7fe0aa356afa65cbedd9edc0e5ba1a3cbf104ff8390c232b33301c68039725"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.37.0"
+    ],
+    "paranoid_theorems_checked": 33,
+    "note": "100% Pure-Init Lean 4.37.0 (0 Mathlib, 0 Classical.choice); full NDJSON export of all 33 Challenge.lean theorems replays cleanly across leanchecker-paranoid, nanoda_bin, con-leche, and con-ron.",
+    "verify_command": "agy-verify publish-audit --repo qldpc-frontier --paranoid --palomar-ready --pretty"
+  }
+}

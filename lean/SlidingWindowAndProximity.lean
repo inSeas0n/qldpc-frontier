@@ -44,7 +44,8 @@ theorem hammingWeight_xor_le_add : ∀ (n : Nat) (u v : Fin n → Bool),
     have ih := hammingWeight_xor_le_add n (fun i => u i.castSucc) (fun i => v i.castSucc)
     have hstep := boolToNat_xor_le (u (Fin.last n)) (v (Fin.last n))
     simp only [hammingWeight]
-    omega
+    rw [Nat.add_add_add_comm]
+    exact Nat.add_le_add ih hstep
 
 /-- An undetectable logical fault in DEM `(D, L)`: zero detector syndrome and non-zero logical flip. -/
 def IsUndetectableLogical

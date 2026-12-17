@@ -1,6 +1,6 @@
 name = "qldpc_frontier"
 version = "0.1.0"
-defaultTargets = ["BivariateCSS", "PauliTableauSEC", "GuidedFrontierDP", "SlidingWindowAndProximity", "VerifyAxioms"]
+defaultTargets = ["BivariateCSS", "PauliTableauSEC", "GuidedFrontierDP", "SlidingWindowAndProximity", "CertifiedBBWitnesses", "QLDPCFrontier", "Challenge", "VerifyAxioms"]
 
 [[lean_lib]]
 name = "BivariateCSS"
@@ -13,6 +13,15 @@ name = "GuidedFrontierDP"
 
 [[lean_lib]]
 name = "SlidingWindowAndProximity"
+
+[[lean_lib]]
+name = "CertifiedBBWitnesses"
+
+[[lean_lib]]
+name = "QLDPCFrontier"
+
+[[lean_lib]]
+name = "Challenge"
 
 [[lean_lib]]
 name = "VerifyAxioms"
